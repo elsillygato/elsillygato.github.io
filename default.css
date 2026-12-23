@@ -38,6 +38,10 @@
   font-family: Apex Sans;
   src: url(ApexSansBook.woff);
 }
+@font-face {
+  font-family: Blue Vinyl;
+  src: url(Fontspring-DEMO-blue_vinyl_regular_ps_ot.otf);
+}
 nav {
   border: black 5px solid;
   background-color: white;
@@ -69,32 +73,32 @@ h2 {
   font-size: 48px;
 }
 
-.textbox {
+.textbox, .biobox {
   background-color: white;
   border: 5px solid black;
   border-radius: 10px;
   width: 80%;
   margin: 20px auto;
 }
-.textbox h1 {
+.textbox h1, .biobox h1 {
   color: #191923;
   font-family: Mojipon;
   text-align: center;
-  font-size: 5vw;
+  font-size: clamp(3rem, 5vw, 7rem);
 }
-.textbox h2 {
+.textbox h2, .biobox h2 {
   margin: 0;
 }
-.textbox p {
+.textbox p, .biobox p {
   font-family: "Droid Sans";
   font-size: 1.25rem;
   margin: 10px 15px;
 }
-.textbox p#intro-description {
+.textbox p#intro-description, .biobox p#intro-description {
   color: #191923;
   font-family: VCR OSD Mono;
   text-align: center;
-  font-size: 2.5vw;
+  font-size: clamp(1rem, 2.5vw, 2.5rem);
 }
 
 #about-me {
@@ -112,14 +116,15 @@ img#profile-pic {
 
 .container {
   display: flex;
-  justify-content: space-evenly;
+  justify-content: space-around;
   width: 100%;
-  align-items: center;
+  align-items: stretch;
 }
 
 .button {
   background-color: #9DDBAD;
-  border: none;
+  border: 4px solid #191923;
+  border-radius: 16px;
 }
 .button h2 {
   color: white;
@@ -140,6 +145,50 @@ img#profile-pic {
   max-width: 128px;
   display: block;
   margin: 10px auto;
+}
+
+#biocontainer {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-auto-rows: auto;
+  gap: 1.5rem;
+  align-items: stretch;
+  justify-items: stretch;
+}
+
+.biobox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4%;
+  padding: 1% 2.5%;
+  min-width: 0;
+  overflow: auto;
+}
+.biobox img {
+  max-width: 256px;
+  width: 100%;
+  height: auto;
+}
+.biobox .biopfp {
+  flex-shrink: 0;
+  max-width: 256px;
+  width: 38%;
+  aspect-ratio: 1/1;
+  height: auto;
+}
+
+.biotext {
+  flex: 1;
+  min-width: 0;
+}
+.biotext h2 {
+  font-size: clamp(1.2rem, 2.2vw, 3rem);
+}
+.biotext p {
+  text-align: center;
+  font-size: clamp(0.75rem, 0.75vw, 1rem);
 }
 
 #ascunknown {
@@ -212,24 +261,43 @@ img#profile-pic {
   padding: 15px 5%;
 }
 
-.contact-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
+#instagram {
+  background: linear-gradient(115deg, #f9ce34, #ee2a7b, #6228d7);
+}
+#instagram h2 {
+  font-family: Blue Vinyl;
+}
+#instagram img {
+  filter: invert(1);
+}
+#instagram {
+  padding: 15px 5%;
 }
 
 @media screen and (max-width: 768px) {
-  .textbox {
+  .textbox, .biobox {
     max-width: 100%;
     margin: 10px auto;
   }
-  .textbox h1 {
+  .textbox h1, .biobox h1 {
     font-size: 8vw;
   }
-  .textbox p#intro-description {
+  .textbox p#intro-description, .biobox p#intro-description {
     font-size: 4vw;
   }
   .container {
     flex-direction: column;
+  }
+  #biocontainer {
+    grid-template-columns: 1fr;
+  }
+  .biobox {
+    width: 75%;
+  }
+  .biotext h2 {
+    font-size: 8vw;
+  }
+  .biotext p {
+    font-size: 3vw;
   }
 }/*# sourceMappingURL=default.css.map */
