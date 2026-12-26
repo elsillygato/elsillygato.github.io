@@ -158,6 +158,8 @@ img#profile-pic {
 }
 
 .biobox {
+  container-type: inline-size;
+  width: 75%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -184,7 +186,8 @@ img#profile-pic {
   min-width: 0;
 }
 .biotext h2 {
-  font-size: clamp(1.2rem, 2.2vw, 3rem);
+  font-size: clamp(1rem, 10cqi, 2.5rem);
+  overflow-wrap: anywhere;
 }
 .biotext p {
   text-align: center;
